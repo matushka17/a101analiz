@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Альпенхаус · Аналит ППТ3-2</title>
+<style>
+:root {
+  --ink:#172033;
+  --muted:#5d6878;
+  --red:#e0202d;
+  --blue:#284f87;
+  --line:#dce3ee;
+  --header:#314258;
+  --pale:#eef4ff;
+  --paper:#f6f8fb;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Helvetica Neue", Arial, sans-serif; background:#e9eef5; color:var(--ink); }
+.page { min-height:100vh; display:grid; grid-template-columns:minmax(520px, 48vw) 1fr; background:var(--paper); }
+.panel { padding:30px 30px 38px; position:relative; z-index:2; background:linear-gradient(180deg,#f8fafc 0%,#f4f7fb 100%); box-shadow:20px 0 40px rgba(23,32,51,.08); }
+.project { color:var(--red); font-size:14px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; margin-bottom:6px; }
+h1 { margin:0 0 18px; font-size:clamp(38px,4vw,64px); line-height:.98; letter-spacing:-.04em; font-weight:800; }
+.cards { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:12px; margin:18px 0 18px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 18px; min-height:118px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 1px 2px rgba(23,32,51,.04); }
+.card.primary { background:var(--blue); color:#fff; border-color:transparent; }
+.card .label { color:var(--muted); font-size:15px; font-weight:800; }
+.card.primary .label, .card.primary .unit { color:rgba(255,255,255,.72); }
+.card .value { font-size:clamp(30px,2.5vw,42px); font-weight:900; line-height:1; letter-spacing:-.04em; white-space:nowrap; }
+.card .unit { color:var(--muted); font-weight:800; font-size:14px; }
+h2 { margin:18px 0 10px; font-size:26px; line-height:1.1; }
+table { width:100%; border-collapse:collapse; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 0 0 1px var(--line); }
+th { background:var(--header); color:#fff; text-align:left; font-size:14px; padding:11px 14px; }
+td { padding:11px 14px; border-bottom:1px solid var(--line); font-weight:750; font-size:15px; vertical-align:middle; }
+td.num, th.num { text-align:right; white-space:nowrap; }
+.chapter-row { cursor:pointer; transition:background .18s ease, transform .18s ease; }
+.chapter-row:hover td { background:#f4f8ff; }
+.chapter-row.accent td { background:var(--pale); }
+.chapter-row.accent td:first-child { border-left:4px solid var(--red); }
+.badge { transition:transform .18s ease, box-shadow .18s ease; }
+.badge.pulse { transform:translateY(-2px) scale(1.015); box-shadow:0 18px 52px rgba(0,0,0,.34); }
+.table-wrap { max-height:none; }
+.teps { margin-top:16px; }
+.teps th { font-size:14px; }
+.hero { position:relative; min-height:100vh; overflow:hidden; background:#c8d1dc; }
+.hero img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.95) contrast(.98); }
+.hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(246,248,251,.18),rgba(23,32,51,.06)); pointer-events:none; }
+.badge { position:fixed; right:38px; bottom:38px; z-index:8; width:min(300px,38vw); padding:18px 20px; border-radius:10px; background:rgba(23,32,51,.88); color:#fff; box-shadow:0 12px 40px rgba(0,0,0,.28); backdrop-filter:blur(6px); }
+.badge .small { color:rgba(255,255,255,.72); font-size:13px; font-weight:900; text-transform:uppercase; }
+.badge .big { font-size:50px; line-height:.95; font-weight:900; letter-spacing:-.05em; margin:8px 0 6px; }
+.badge .cap { color:rgba(255,255,255,.78); font-size:14px; font-weight:800; }
+.nav { position:fixed; top:14px; right:14px; z-index:5; display:flex; gap:8px; }
+.nav a { background:rgba(255,255,255,.88); border:1px solid var(--line); color:var(--ink); text-decoration:none; padding:9px 12px; border-radius:999px; font-weight:800; font-size:13px; }
+@media (max-width: 1000px) {
+  .page { display:block; }
+  .panel { padding:22px 16px; box-shadow:none; }
+  .cards { grid-template-columns:1fr; }
+  .hero { min-height:55vh; }
+  table { font-size:13px; }
+  td, th { padding:9px 8px; font-size:13px; }
+  .badge { right:16px; bottom:16px; width:260px; }
+}
+</style>
+</head>
+<body>
+<nav class="nav"><a href="index.html">Все объекты</a></nav>
+<main class="page">
+<section class="panel">
+  <div class="project">ППТ3-2</div>
+  <h1>Альпенхаус</h1>
+  <div class="cards">
+    <div class="card primary"><div class="label">Расчет СФР 2026 кв.1</div><div class="value">2 021 358 211</div><div class="unit">руб.</div></div>
+    <div class="card"><div class="label">Удельный показатель</div><div class="value">298 135</div><div class="unit">руб/м2</div></div>
+    <div class="card"><div class="label">ТЭП 2026 кв.1</div><div class="value">6 780</div><div class="unit">м2 общ.</div></div>
+  </div>
+  <h2>Расчет стоимости объекта</h2>
+  <div class="table-wrap"><table class="cost-table"><thead><tr><th>Код</th><th>Наименование</th><th class="num">руб/м2</th><th class="num">СФР 2026 кв.1</th></tr></thead><tbody>
+<tr class="chapter-row" data-code="Р2.2.1." data-name="ПОДГОТОВКА ТЕРРИТОРИИ СТРОИТЕЛЬСТВА" data-total="2034000.00"><td>Р2.2.1.</td><td>ПОДГОТОВКА ТЕРРИТОРИИ СТРОИТЕЛЬСТВА</td><td class="num">300</td><td class="num">2 034 000</td></tr>
+<tr class="chapter-row accent" data-code="Р2.2.2." data-name="ОСНОВНЫЕ ОБЪЕКТЫ СТРОИТЕЛЬСТВА (общестроительные работы)" data-total="1212791833.00"><td>Р2.2.2.</td><td>ОСНОВНЫЕ ОБЪЕКТЫ СТРОИТЕЛЬСТВА (общестроительные работы)</td><td class="num">178 878</td><td class="num">1 212 791 833</td></tr>
+<tr class="chapter-row" data-code="Р2.2.4." data-name="ОБЪЕКТЫ ЭНЕРГЕТИЧЕСКОГО ХОЗЯЙСТВА" data-total="35849458.00"><td>Р2.2.4.</td><td>ОБЪЕКТЫ ЭНЕРГЕТИЧЕСКОГО ХОЗЯЙСТВА</td><td class="num">5 288</td><td class="num">35 849 458</td></tr>
+<tr class="chapter-row" data-code="Р2.2.5." data-name="ОБЪЕКТЫ ТРАНСПОРТНОГО ХОЗЯЙСТВА И СВЯЗИ" data-total="3878239.00"><td>Р2.2.5.</td><td>ОБЪЕКТЫ ТРАНСПОРТНОГО ХОЗЯЙСТВА И СВЯЗИ</td><td class="num">572</td><td class="num">3 878 239</td></tr>
+<tr class="chapter-row" data-code="Р2.2.6." data-name="НАРУЖНЫЕ СЕТИ И СООРУЖЕНИЯ" data-total="252776445.00"><td>Р2.2.6.</td><td>НАРУЖНЫЕ СЕТИ И СООРУЖЕНИЯ</td><td class="num">37 283</td><td class="num">252 776 445</td></tr>
+<tr class="chapter-row" data-code="Р2.2.7." data-name="БЛАГОУСТРОЙСТВО, ДОРОГИ И ОЗЕЛЕНЕНИЕ ТЕРРИТОРИИ" data-total="275486016.00"><td>Р2.2.7.</td><td>БЛАГОУСТРОЙСТВО, ДОРОГИ И ОЗЕЛЕНЕНИЕ ТЕРРИТОРИИ</td><td class="num">40 632</td><td class="num">275 486 016</td></tr>
+<tr class="chapter-row" data-code="Р2.2.8." data-name="ВРЕМЕННЫЕ ЗДАНИЯ И СООРУЖЕНИЯ" data-total="100106871.00"><td>Р2.2.8.</td><td>ВРЕМЕННЫЕ ЗДАНИЯ И СООРУЖЕНИЯ</td><td class="num">14 765</td><td class="num">100 106 871</td></tr>
+<tr class="chapter-row" data-code="Р2.2.9." data-name="ПРОЧИЕ РАБОТЫ И ЗАТРАТЫ (в.т.ч. страховка, ввод в эксплуатацию, охрана)" data-total="28901800.00"><td>Р2.2.9.</td><td>ПРОЧИЕ РАБОТЫ И ЗАТРАТЫ (в.т.ч. страховка, ввод в эксплуатацию, охрана)</td><td class="num">4 263</td><td class="num">28 901 800</td></tr>
+<tr class="chapter-row" data-code="Р2.2.12." data-name="ПРОЕКТНЫЕ И ИЗЫСКАТЕЛЬСКИЕ РАБОТЫ, АВТОРСКИЙ НАДЗОР" data-total="109533550.00"><td>Р2.2.12.</td><td>ПРОЕКТНЫЕ И ИЗЫСКАТЕЛЬСКИЕ РАБОТЫ, АВТОРСКИЙ НАДЗОР</td><td class="num">16 155</td><td class="num">109 533 550</td></tr>
+</tbody></table></div>
+  <table class="teps"><thead><tr><th colspan="3">Технико-экономические показатели</th></tr><tr><th>Показатель</th><th>Ед. изм.</th><th class="num">Значение</th></tr></thead><tbody>
+<tr><td>Площадь территории</td><td>га</td><td class="num">2,088</td></tr>
+<tr><td>Общая площадь объекта</td><td>м2</td><td class="num">6 780</td></tr>
+<tr><td>Длительность строительства, мес. (план)</td><td>мес.</td><td class="num">23</td></tr>
+<tr><td>ТЭП (Площадь общая), м2</td><td></td><td class="num">6 780</td></tr>
+</tbody></table>
+</section>
+<section class="hero">
+  <img src="assets/альпенхаус.png" alt="Альпенхаус">
+  <div class="badge" aria-live="polite"><div class="small" id="badgeCode">Доля выбранной главы · Р2.2.2.</div><div class="big" id="badgeShare">60,00%</div><div class="cap" id="badgeName">Основные объекты строительства (общестроительные работы)</div></div>
+</section>
+</main>
+<script>
+(() => {
+  const rows = Array.from(document.querySelectorAll('.chapter-row'));
+  const total = rows.reduce((sum, row) => sum + Number(row.dataset.total || 0), 0) || 1;
+  const badge = document.querySelector('.badge');
+  const badgeCode = document.getElementById('badgeCode');
+  const badgeShare = document.getElementById('badgeShare');
+  const badgeName = document.getElementById('badgeName');
+  const formatShare = (value) => `${value.toFixed(2).replace('.', ',')}%`;
+
+  function selectChapter(row) {
+    rows.forEach((item) => item.classList.toggle('accent', item === row));
+    const share = Number(row.dataset.total || 0) / total * 100;
+    badgeCode.textContent = `Доля выбранной главы · ${row.dataset.code}`;
+    badgeShare.textContent = formatShare(share);
+    badgeName.textContent = row.dataset.name;
+    badge.classList.remove('pulse');
+    window.requestAnimationFrame(() => {
+      badge.classList.add('pulse');
+      window.setTimeout(() => badge.classList.remove('pulse'), 220);
+    });
+  }
+
+  rows.forEach((row) => {
+    row.tabIndex = 0;
+    row.addEventListener('click', () => selectChapter(row));
+    row.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectChapter(row);
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
